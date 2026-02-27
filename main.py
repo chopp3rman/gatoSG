@@ -30,9 +30,11 @@ def view_users():
 def login():
     account = input("Cuenta: ")
     password = getpass("Contraseña: ")
+    number = input("numbero de tarjeta: ")
 
     user = User.get_user_by_account(account)
-    if user and user.password == password:
+    tarjeta = tarjeta.get_tarjeta_by_number(number)
+    if user and tarjeta and user.password == password and tarjeta.number == number:
         return True
     else:
         return False
@@ -53,4 +55,5 @@ if __name__ == "__main__":
             view_users()
     else:
         print("Credenciales invalidas")
+
 
